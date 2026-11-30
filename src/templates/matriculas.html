@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip_nota %}
+{% block titulo %}Matrículas{% endblock %}
+{% block contenido %}
+<h1>Matrículas</h1>
+<h2>Matricular un estudiante</h2>
+<form class="formulario" method="post">
+  <div class="campos">
+    <div>
+      <label for="estudiante">Estudiante</label>
+      <select id="estudiante" name="estudiante" required>
+        <option value="">Selecciona un estudiante</option>
+        {% for e in estudiantes %}<option value="{{ e.documento }}">{{ e.apellidos }}, {{ e.nombres }} ({{ e.documento }})</option>{% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="curso">Curso</label>
+      <select id="curso" name="curso" required>
+        <option value="">Selecciona un curso</option>
+        {% for c in cursos %}<option value="{{ c.codigo }}">{{ c.codigo }} · {{ c.nombre }}</option>{% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="fila-acciones"><button class="boton" type="submit">Matricular</button></div>
+</form>
+<h2>Matrículas registradas</h2>
+<div class="tabla-contenedor">
+  {% if matriculas %}
+  <table>
+    <thead><tr><th>Estudiante</th><th>Curso</th><th>Fecha</th><th class="num">Nota</th><th></th></tr></thead>
+    <tbody>
+    {% for m in matriculas %}
+      <tr>
+        <td>{{ m.estudiante_nombre }}</td>
+        <td>{{ m.curso_codigo }} · {{ m.curso_nombre }}</td>
+        <td>{{ m.fecha }}</td>
+        <td class="num">{{ chip_nota(m.nota) }}</td>
+        <td class="acciones">
+          <form class="en-linea" method="post" action="{{ url_for('matricula_eliminar', matricula_id=m.id) }}" onsubmit="return confirm('¿Quitar esta matrícula?');">
+            <button class="boton peligro chico" type="submit">Quitar</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="vacio">Aún no hay matrículas. Elige un estudiante y un curso para crear la primera.</p>
+  {% endif %}
+</div>
+{% endblock %}

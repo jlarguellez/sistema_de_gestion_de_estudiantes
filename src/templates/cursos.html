@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block titulo %}Cursos{% endblock %}
+{% block contenido %}
+<h1>{{ 'Cursos' if es_admin else 'Mis cursos' }}</h1>
+<div class="tabla-contenedor">
+  {% if cursos %}
+  <table>
+    <thead><tr><th>Código</th><th>Nombre</th><th class="num">Créditos</th><th>Docente</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    {% for c in cursos %}
+      <tr>
+        <td>{{ c.codigo }}</td>
+        <td>{{ c.nombre }}</td>
+        <td class="num">{{ c.creditos }}</td>
+        <td>{{ c.docente_nombre or 'Sin asignar' }}</td>
+        <td>{{ 'Activo' if c.activo else 'Inactivo' }}</td>
+        <td class="acciones">
+          <a class="boton secundario chico" href="{{ url_for('curso_detalle', codigo=c.codigo) }}">{{ 'Ver lista' if es_admin else 'Ver lista y notas' }}</a>
+          {% if es_admin %}
+          <form class="en-linea" method="post" action="{{ url_for('curso_estado', codigo=c.codigo) }}">
+            <button class="boton secundario chico" type="submit">{{ 'Desactivar' if c.activo else 'Activar' }}</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="vacio">{% if es_admin %}Aún no hay cursos. Crea el primero con el formulario de abajo.{% else %}Todavía no tienes cursos asignados. Pide al administrador que te asigne uno.{% endif %}</p>
+  {% endif %}
+</div>
+{% if es_admin %}
+<h2>Crear curso</h2>
+<form class="formulario" method="post">
+  <div class="campos">
+    <div><label for="codigo">Código</label><input id="codigo" name="codigo" value="{{ datos.get('codigo', '') }}" required></div>
+    <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" value="{{ datos.get('nombre', '') }}" required></div>
+    <div><label for="creditos">Créditos</label><input id="creditos" name="creditos" type="number" min="1" value="{{ datos.get('creditos', '') }}" required></div>
+    <div>
+      <label for="docente">Docente</label>
+      <select id="docente" name="docente">
+        <option value="">Asignar después</option>
+        {% for d in docentes %}
+        <option value="{{ d.documento }}" {% if datos.get('docente') == d.documento %}selected{% endif %}>{{ d.apellidos }}, {{ d.nombres }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+  <div class="fila-acciones"><button class="boton" type="submit">Crear curso</button></div>
+</form>
+{% endif %}
+{% endblock %}

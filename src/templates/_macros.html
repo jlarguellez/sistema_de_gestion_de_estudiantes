@@ -1,0 +1,6 @@
+{# Muestra una nota como una etiqueta de color (aprueba desde 3.0) #}
+{% macro chip_nota(valor) -%}
+  {% if valor is none %}<span class="nota pendiente">Sin nota</span>
+  {% elif valor >= 3.0 %}<span class="nota aprueba">{{ valor|nota }}</span>
+  {% else %}<span class="nota reprueba">{{ valor|nota }}</span>{% endif %}
+{%- endmacro %}

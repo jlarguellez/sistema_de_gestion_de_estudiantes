@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+{% block contenido %}
+<div class="acceso">
+  <h1>Sistema de Gestión de Estudiantes</h1>
+  <p class="subtitulo">Ingresa con tu usuario y contraseña.</p>
+  <form class="formulario" method="post">
+    <div class="campos">
+      <div>
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" required autofocus>
+      </div>
+      <div>
+        <label for="contrasena">Contraseña</label>
+        <input id="contrasena" name="contrasena" type="password" autocomplete="current-password" required>
+      </div>
+    </div>
+    <div class="fila-acciones">
+      <button class="boton" type="submit">Iniciar sesión</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

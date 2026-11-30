@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip_nota %}
+{% block titulo %}{{ curso.nombre }}{% endblock %}
+{% block contenido %}
+<h1>{{ curso.nombre }}</h1>
+<p class="subtitulo">{{ curso.codigo }} · {{ curso.creditos }} créditos · Docente: {{ curso.docente_nombre or 'sin asignar' }}</p>
+<div class="tabla-contenedor">
+  {% if matriculados %}
+  <table>
+    <thead><tr><th>Documento</th><th>Estudiante</th><th class="num">Nota</th></tr></thead>
+    <tbody>
+    {% for m in matriculados %}
+      <tr>
+        <td>{{ m.estudiante_documento }}</td>
+        <td>{{ m.estudiante_nombre }}</td>
+        <td class="num">
+          {% if es_docente %}
+          <form class="nota-form" method="post" action="{{ url_for('registrar_nota', matricula_id=m.id) }}">
+            <input type="hidden" name="curso" value="{{ curso.codigo }}">
+            <label class="sr-only" for="nota-{{ m.id }}">Nota de {{ m.estudiante_nombre }}</label>
+            <input id="nota-{{ m.id }}" name="nota" inputmode="decimal" placeholder="0.0 a 5.0" value="{{ '%.1f'|format(m.nota) if m.nota is not none else '' }}">
+            {{ chip_nota(m.nota) }}
+            <button class="boton chico" type="submit">Guardar nota</button>
+          </form>
+          {% else %}
+            {{ chip_nota(m.nota) }}
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="vacio">Este curso todavía no tiene estudiantes matriculados.</p>
+  {% endif %}
+</div>
+<p><a class="boton secundario" href="{{ url_for('cursos') }}">Volver a los cursos</a></p>
+{% endblock %}

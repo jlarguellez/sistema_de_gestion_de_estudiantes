@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "_macros.html" import chip_nota %}
+{% block titulo %}Boletín de {{ estudiante.nombres }}{% endblock %}
+{% block contenido %}
+<h1>{{ estudiante.nombres }} {{ estudiante.apellidos }}</h1>
+<p class="subtitulo">Documento {{ estudiante.documento }}{% if estudiante.correo %} · {{ estudiante.correo }}{% endif %}</p>
+<div class="promedio">
+  <span class="cifra">{{ '%.1f'|format(promedio) }}</span>
+  <span>promedio de los cursos con nota</span>
+</div>
+<div class="tabla-contenedor">
+  {% if notas %}
+  <table>
+    <thead><tr><th>Código</th><th>Curso</th><th class="num">Créditos</th><th class="num">Nota</th></tr></thead>
+    <tbody>
+    {% for n in notas %}
+      <tr>
+        <td>{{ n.curso_codigo }}</td>
+        <td>{{ n.curso_nombre }}</td>
+        <td class="num">{{ n.creditos }}</td>
+        <td class="num">{{ chip_nota(n.nota) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p class="vacio">Todavía no hay cursos matriculados.</p>
+  {% endif %}
+</div>
+{% if usuario.rol == 'administrador' %}
+<p><a class="boton secundario" href="{{ url_for('estudiantes') }}">Volver a los estudiantes</a></p>
+{% endif %}
+{% endblock %}

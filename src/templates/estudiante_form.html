@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar estudiante' if editar else 'Agregar estudiante' }}{% endblock %}
+{% block contenido %}
+<h1>{{ 'Editar estudiante' if editar else 'Agregar estudiante' }}</h1>
+<form class="formulario" method="post">
+  <div class="campos">
+    <div>
+      <label for="documento">Documento</label>
+      <input id="documento" name="documento" value="{{ datos.get('documento', '') }}" {% if editar %}readonly{% else %}required autofocus{% endif %}>
+    </div>
+    <div>
+      <label for="nombres">Nombres</label>
+      <input id="nombres" name="nombres" value="{{ datos.get('nombres', '') }}" required>
+    </div>
+    <div>
+      <label for="apellidos">Apellidos</label>
+      <input id="apellidos" name="apellidos" value="{{ datos.get('apellidos', '') }}" required>
+    </div>
+    <div>
+      <label for="correo">Correo</label>
+      <input id="correo" name="correo" type="email" value="{{ datos.get('correo', '') or '' }}">
+    </div>
+    {% if not editar %}
+    <div>
+      <label for="contrasena">Contraseña inicial</label>
+      <input id="contrasena" name="contrasena" type="password" minlength="6" required autocomplete="new-password">
+      <p class="ayuda">Mínimo 6 caracteres. El estudiante entra con su documento como usuario.</p>
+    </div>
+    {% endif %}
+  </div>
+  <div class="fila-acciones">
+    <button class="boton" type="submit">Guardar</button>
+    <a class="boton secundario" href="{{ url_for('estudiantes') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

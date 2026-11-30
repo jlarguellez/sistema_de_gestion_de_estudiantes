@@ -29,6 +29,25 @@ class Usuario:
         self._contrasena_hash = _cifrar(contrasena, self._sal)
         self.sesion_activa = False
 
+    @classmethod
+    def desde_hash(cls, nombre_usuario, sal, contrasena_hash, rol):
+        """Reconstruye un usuario ya guardado (sin conocer su contraseña)."""
+        usuario = cls.__new__(cls)
+        usuario.nombre_usuario = nombre_usuario
+        usuario.rol = rol
+        usuario._sal = sal
+        usuario._contrasena_hash = contrasena_hash
+        usuario.sesion_activa = False
+        return usuario
+
+    @property
+    def sal(self):
+        return self._sal
+
+    @property
+    def contrasena_hash(self):
+        return self._contrasena_hash
+
     def verificar_contrasena(self, contrasena):
         """Compara la contraseña ingresada con el hash guardado."""
         hash_ingresado = _cifrar(contrasena, self._sal)

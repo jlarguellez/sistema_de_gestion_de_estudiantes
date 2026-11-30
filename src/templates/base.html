@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inicio{% endblock %} · SGE</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  {% if usuario %}
+  <header class="barra">
+    <a class="marca" href="{{ url_for('inicio') }}">SGE</a>
+    <nav aria-label="Principal">
+      {% set ruta = request.endpoint %}
+      {% if usuario.rol == 'administrador' %}
+        <a href="{{ url_for('estudiantes') }}" {% if ruta in ('estudiantes', 'estudiante_nuevo', 'estudiante_editar', 'boletin') %}class="activo"{% endif %}>Estudiantes</a>
+        <a href="{{ url_for('docentes') }}" {% if ruta == 'docentes' %}class="activo"{% endif %}>Docentes</a>
+        <a href="{{ url_for('cursos') }}" {% if ruta in ('cursos', 'curso_detalle') %}class="activo"{% endif %}>Cursos</a>
+        <a href="{{ url_for('matriculas') }}" {% if ruta == 'matriculas' %}class="activo"{% endif %}>Matrículas</a>
+      {% elif usuario.rol == 'docente' %}
+        <a href="{{ url_for('cursos') }}" {% if ruta in ('cursos', 'curso_detalle') %}class="activo"{% endif %}>Mis cursos</a>
+      {% else %}
+        <a href="{{ url_for('boletin', documento=usuario.referencia) }}" class="activo">Mis notas</a>
+      {% endif %}
+    </nav>
+    <div class="sesion">
+      <span>{{ usuario.nombre_usuario }} ({{ usuario.rol }})</span>
+      <a href="{{ url_for('logout') }}">Cerrar sesión</a>
+    </div>
+  </header>
+  {% endif %}
+  <main>
+    {% with mensajes = get_flashed_messages(with_categories=true) %}
+      {% for categoria, texto in mensajes %}
+        <div class="mensaje {{ categoria }}" role="status">{{ texto }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

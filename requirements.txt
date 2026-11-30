@@ -1,0 +1,5 @@
+# Dependencias del proyecto SGE
+Flask==3.0.3
+
+# Pruebas
+pytest
