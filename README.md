@@ -1,5 +1,7 @@
 # SGE – Sistema de Gestión de Estudiantes
 
+![CI](https://github.com/jlarguellez/sistema_de_gestion_de_estudiantes/actions/workflows/ci.yml/badge.svg)
+
 Prototipo web para gestionar estudiantes, docentes, cursos, matrículas y notas
 en una institución educativa pequeña. Proyecto de Entornos de desarrollo de software.
 
@@ -43,6 +45,11 @@ python main.py
 pytest
 ```
 
+## Integración continua
+
+Cada `push` o pull request a `main` ejecuta el pipeline de `.github/workflows/ci.yml`:
+instala Python y las dependencias y corre `pytest`. El resultado se ve en la pestaña **Actions** de GitHub.
+
 ## Estructura
 
 ```
@@ -57,6 +64,7 @@ sge/
 │   ├── templates/      páginas HTML
 │   └── static/css/     estilos
 ├── tests/              pruebas con pytest
+├── .github/workflows/  pipeline de integración continua (ci.yml)
 ├── requirements.txt
 └── README.md
 ```
